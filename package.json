@@ -1,0 +1,48 @@
+{
+  "name": "@warpsearch/backstage-plugins",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/warpsearchio/warpsearch-backstage"
+  },
+  "engines": {
+    "node": "22 || 24"
+  },
+  "workspaces": {
+    "packages": [
+      "plugins/*"
+    ]
+  },
+  "scripts": {
+    "tsc": "tsc",
+    "build": "backstage-cli repo build",
+    "lint": "backstage-cli repo lint",
+    "test": "backstage-cli repo test",
+    "start": "yarn workspace @warpsearch/backstage-plugin-search-backend-module-warpsearch start",
+    "build:api-reports": "yarn tsc && backstage-repo-tools api-reports",
+    "changeset": "changeset",
+    "prettier:check": "prettier --check ."
+  },
+  "prettier": "@backstage/cli/config/prettier",
+  "devDependencies": {
+    "@backstage/cli": "^0.36.8",
+    "@backstage/cli-defaults": "^0.1.8",
+    "@backstage/repo-tools": "^0.19.3",
+    "@changesets/cli": "^2.29.0",
+    "@jest/environment-jsdom-abstract": "^30",
+    "@types/jest": "^30.0.0",
+    "@types/jsdom": "^27",
+    "jest": "^30.0.0",
+    "jsdom": "^27",
+    "prettier": "^2.8.8",
+    "typescript": "~5.8.0"
+  },
+  "packageManager": "yarn@4.19.0",
+  "dependenciesMeta": {
+    "better-sqlite3": {
+      "built": true
+    }
+  }
+}

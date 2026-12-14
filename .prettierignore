@@ -1,0 +1,6 @@
+dist
+dist-types
+coverage
+.yarn
+.changeset
+report*.api.md

@@ -1,0 +1,29 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: shop-team
+spec:
+  type: team
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: petstore
+  title: Pet Store
+  description: Sells pets and tracks orders and inventory.
+spec:
+  type: service
+  lifecycle: production
+  owner: shop-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments
+  title: Payments
+  description: Takes card payments and issues refunds.
+spec:
+  type: service
+  lifecycle: experimental
+  owner: shop-team

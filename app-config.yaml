@@ -1,0 +1,33 @@
+# For `yarn start` only (plugins/*/dev). Not part of the published package.
+app:
+  baseUrl: http://localhost:3000
+
+backend:
+  baseUrl: http://localhost:7007
+  listen:
+    port: 7007
+    host: 127.0.0.1
+  database:
+    client: better-sqlite3
+    connection: ':memory:'
+  auth:
+    # Lets curl query the dev backend. Never set this on a real instance.
+    dangerouslyDisableDefaultAuthPolicy: true
+
+catalog:
+  rules:
+    - allow: [Component, API, Group]
+  locations:
+    - type: file
+      target: ../../examples/entities.yaml
+
+search:
+  collators:
+    catalog:
+      schedule:
+        initialDelay: { seconds: 8 }
+        frequency: { seconds: 30 }
+        timeout: { minutes: 2 }
+  warpsearch:
+    apiKey: ${WARPSEARCH_API_KEY}
+    collection: backstage_dev

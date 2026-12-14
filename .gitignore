@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-types/
+coverage/
+*.tsbuildinfo
+*.log
+.env
+*.local.yaml
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
